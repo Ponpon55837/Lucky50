@@ -2,22 +2,58 @@ import { defineStore } from 'pinia'
 import { computed, shallowRef } from 'vue'
 import type { UserProfile } from '@/types'
 
+const emptyProfile = (): UserProfile => ({
+  surname: '',
+  givenName: '',
+  name: '',
+  birthDate: '',
+  birthTime: '',
+  zodiac: '',
+  element: '',
+  nameElement: '',
+  nameStrokes: 0,
+  luckyColors: [],
+  luckyNumbers: [],
+})
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+
+/**
+ * 驗證從 localStorage 讀回的資料：欄位缺漏或型別錯誤時退回預設值，
+ * 沒有姓名（無法視為有效個人資料）時回傳 null。
+ */
+export function sanitizeStoredProfile(raw: unknown): UserProfile | null {
+  if (!isRecord(raw)) return null
+  const text = (key: keyof UserProfile): string =>
+    typeof raw[key] === 'string' ? (raw[key] as string) : ''
+  const name = text('name')
+  if (!name) return null
+  const strokes = raw.nameStrokes
+  return {
+    surname: text('surname'),
+    givenName: text('givenName'),
+    name,
+    birthDate: text('birthDate'),
+    birthTime: text('birthTime'),
+    zodiac: text('zodiac'),
+    element: text('element'),
+    nameElement: text('nameElement'),
+    nameStrokes:
+      typeof strokes === 'number' && Number.isFinite(strokes) && strokes >= 0 ? strokes : 0,
+    luckyColors: Array.isArray(raw.luckyColors)
+      ? raw.luckyColors.filter((c): c is string => typeof c === 'string')
+      : [],
+    luckyNumbers: Array.isArray(raw.luckyNumbers)
+      ? raw.luckyNumbers.filter((n): n is number => typeof n === 'number' && Number.isFinite(n))
+      : [],
+  }
+}
+
 export const useUserStore = defineStore(
   'user',
   () => {
-    const profile = shallowRef<UserProfile>({
-      surname: '',
-      givenName: '',
-      name: '',
-      birthDate: '',
-      birthTime: '',
-      zodiac: '',
-      element: '',
-      nameElement: '',
-      nameStrokes: 0,
-      luckyColors: [],
-      luckyNumbers: [],
-    })
+    const profile = shallowRef<UserProfile>(emptyProfile())
 
     const isProfileComplete = computed(() => {
       const p = profile.value
@@ -68,19 +104,7 @@ export const useUserStore = defineStore(
     }
 
     const clearProfile = () => {
-      profile.value = {
-        surname: '',
-        givenName: '',
-        name: '',
-        birthDate: '',
-        birthTime: '',
-        zodiac: '',
-        element: '',
-        nameElement: '',
-        nameStrokes: 0,
-        luckyColors: [],
-        luckyNumbers: [],
-      }
+      profile.value = emptyProfile()
     }
 
     const updateProfile = (updates: Partial<UserProfile>) => {
@@ -97,15 +121,14 @@ export const useUserStore = defineStore(
         const storedData = localStorage.getItem('userProfile')
 
         if (storedData) {
-          const parsed = JSON.parse(storedData)
+          const parsed: unknown = JSON.parse(storedData)
 
-          // 檢查是否有profile資料且當前store為空
-          if (parsed && parsed.profile && parsed.profile.name && !profile.value.name) {
-            profile.value = { ...parsed.profile }
-          }
-          // 也檢查是否直接儲存在根層級（針對pinia-plugin-persistedstate的不同版本）
-          else if (parsed && parsed.name && !profile.value.name) {
-            profile.value = { ...parsed }
+          if (!profile.value.name) {
+            // pinia-plugin-persistedstate 存在 profile 欄位下；舊版直接存在根層級
+            const restored = sanitizeStoredProfile(
+              isRecord(parsed) ? (parsed.profile ?? parsed) : null
+            )
+            if (restored) profile.value = restored
           }
         }
       } catch (error: unknown) {

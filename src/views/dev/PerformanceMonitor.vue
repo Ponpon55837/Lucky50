@@ -64,7 +64,7 @@ onUnmounted(() => {
   if (timer.value) clearInterval(timer.value)
 })
 
-if (typeof window !== 'undefined') {
+if (import.meta.env.DEV && typeof window !== 'undefined') {
   ;(window as unknown as PerfMonitorWindow).__perfMonitor = { start, end }
 }
 </script>

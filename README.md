@@ -178,7 +178,7 @@ const registry = createDefaultRegistry()
 
 ## 陸・快速開始
 
-需要 Node.js 18+ 與 pnpm。
+需要 Node.js 24+ 與 pnpm。行情為公開資料，不需要任何 API 金鑰。
 
 ```bash
 git clone https://github.com/Ponpon55837/Lucky50.git
@@ -248,7 +248,7 @@ src/
 │   ├── priceAdjust.ts        # 分割與除息的向前還原
 │   └── hash.ts · date.ts · zodiac.ts
 ├── views/                    # Home、Dashboard、History、Analytics、Profile、dev/*
-└── tests/                    # 38 個測試檔，533 個測試
+└── tests/                    # 45 個測試檔，679 個測試
 ```
 
 | 路徑         | 頁面             |
@@ -258,8 +258,8 @@ src/
 | `/history`   | 運勢歷史         |
 | `/analytics` | 數據分析         |
 | `/profile`   | 個人設定         |
-| `/dev/perf`  | 效能監控（隱藏） |
-| `/dev/api`   | API 監控（隱藏） |
+| `/dev/perf`  | 效能監控（隱藏，僅開發模式） |
+| `/dev/api`   | API 監控（隱藏，僅開發模式） |
 
 ## 捌・開發流程
 

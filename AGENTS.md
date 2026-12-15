@@ -44,6 +44,7 @@ Keep this managed block so 'openspec update' can refresh the instructions.
 
 - **Step 16**: 技術指標依台灣券商慣例重寫（`openspec/changes/update-technical-indicators`）— `src/utils/indicators.ts` 改為回傳序列的純函式（暖機期為 null；KD(9,3,3)、MACD(12,26,9)、RSI(6,12) Wilder、布林、SAR、DMI／ADX、乖離率、威廉 %R、CCI、ATR、OBV、52 週區間、期間報酬）；`src/utils/priceAdjust.ts` 還原分割與除息（係數來自 FinMind 分割與除權息結果表）；`src/utils/technical.ts` 技術面快照、判讀與列出依據的綜合訊號；技術指標固定用約 800 天日 K、只收真實行情；`TechnicalPanel.vue` 取代技術指標摘要；休市日曆依證交所公告更新為 2024–2027 年，超出涵蓋年度會標示；數值與 toalpha.tw 對照一致 ✅
 - **Step 17**: 紫微斗數補上亮度、輔星、煞星與雜曜 — `src/utils/ziwei.ts` 新增十四顆輔星與煞星、三十二顆雜曜的安星與亮度表（`brightnessOf`、`starBrightness`），`buildZiWeiChart` 需傳 `yearBranch`；`ZiWeiEngine` 四化依亮度增減，加入財星亮度、祿存與煞星坐守；`ZiWeiCard` 顯示亮度、輔星與雜曜；側邊書脊導覽連結改固定寬度避免偏離中線 ✅
+- **Step 18**: 相依與資安整理（v1.1.2）— 相依升至各主版號最新、`pnpm audit` 零漏洞（glob／minimatch 覆寫、iztro 2.7.1）；`/dev/*` 路由與 window 監控掛鉤僅開發模式存在；移除用戶端 FinMind token；`initializeFromStorage` 驗證 localStorage 資料；刪除 `ErrorBoundary.vue`；`vercel.json` 加 CSP 等安全標頭（PWA 註冊不注入行內腳本）；CI Actions 以 SHA 釘選，新增 Dependabot 與 `release-tag.yml`（package.json 版本合併到 main 後自動打標籤與 Release）；Node 需求 24+ ✅
 
 ## Routes
 
@@ -54,19 +55,21 @@ Keep this managed block so 'openspec update' can refresh the instructions.
 | `/history`   | history      | 運勢歷史   |
 | `/analytics` | analytics    | 數據分析   |
 | `/profile`   | profile      | 個人設定   |
-| `/dev/perf`  | perf-monitor | ❌ 隱藏    |
-| `/dev/api`   | api-monitor  | ❌ 隱藏    |
+| `/dev/perf`  | perf-monitor | ❌ 隱藏（僅開發模式註冊） |
+| `/dev/api`   | api-monitor  | ❌ 隱藏（僅開發模式註冊） |
 
 ## Dev Tools Access
+
+以下工具僅在 `pnpm dev` 可用，正式建置不含路由與 `window.__*Monitor` 掛鉤。
 
 - Performance monitor: `window.__perfMonitor.start(label)`, `window.__perfMonitor.end(label)` then navigate to `/dev/perf`
 - API monitor: `window.__apiMonitor.record(endpoint, method, status, duration)` then navigate to `/dev/api`
 
 ## Tests
 
-- 533 tests across 38 test files（`pnpm check` 一次跑完 lint、格式、型別、測試、建置）
+- 679 tests (678 pass, 1 skipped) across 45 test files（`pnpm check` 一次跑完 lint、格式、型別、測試、建置）
 - Key: `ganzhi.test.ts`、`almanac.test.ts`、`tenGods.test.ts`、`ziwei.test.ts`（以上與 lunar-javascript 交叉驗證）、`ziweiReference.test.ts`（紫微落宮與亮度逐盤對照 iztro，iztro 僅為測試用相依）、`engines.test.ts`、`registry.test.ts`、`birthChart.test.ts`、`integratedFortune.test.ts`、`backtest.test.ts`、`nameStrokes.test.ts`、`sceneLayout.test.ts`、`solarTerms.test.ts`、`indicators.test.ts`（手算與暴力解對照）、`technical.test.ts`（0050 實際行情對照外部數值）、`priceAdjust.test.ts`、`taiwanStock.test.ts`
 
 ## Tech Stack
 
-Vue 3.5 + TypeScript 5.9 + Vite 8.1 + Pinia 3.0 + Pinia Colada 1.4 + TailwindCSS 3.4 + Vitest 4.1
+Vue 3.5 + TypeScript 5.9 + Vite 8.4 + Pinia 3.0 + Pinia Colada 1.4 + TailwindCSS 3.4 + Vitest 4.1

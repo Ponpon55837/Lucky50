@@ -140,5 +140,43 @@ describe('useUserStore', () => {
       newStore.initializeFromStorage()
       expect(newStore.profile.name).toBe('測試用戶')
     })
+
+    it('缺漏或型別錯誤的欄位退回預設值', () => {
+      localStorage.setItem(
+        'userProfile',
+        JSON.stringify({
+          profile: {
+            name: '測試用戶',
+            birthDate: 19900101,
+            luckyColors: 'red',
+            luckyNumbers: [4, 'x', null, 9],
+            nameStrokes: '22',
+          },
+        })
+      )
+      const newStore = useUserStore()
+      newStore.initializeFromStorage()
+      expect(newStore.profile.name).toBe('測試用戶')
+      expect(newStore.profile.birthDate).toBe('')
+      expect(newStore.profile.luckyColors).toEqual([])
+      expect(newStore.profile.luckyNumbers).toEqual([4, 9])
+      expect(newStore.profile.nameStrokes).toBe(0)
+    })
+
+    it('無法解析或結構不符的資料一律捨棄', () => {
+      for (const raw of [
+        '{broken',
+        'null',
+        '123',
+        '[]',
+        JSON.stringify({ profile: { name: 42 } }),
+      ]) {
+        localStorage.setItem('userProfile', raw)
+        const newStore = useUserStore()
+        newStore.initializeFromStorage()
+        expect(newStore.profile.name).toBe('')
+        expect(newStore.profile.luckyColors).toEqual([])
+      }
+    })
   })
 })

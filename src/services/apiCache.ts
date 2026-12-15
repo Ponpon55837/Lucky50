@@ -32,8 +32,8 @@ export class ApiCacheService {
   }
 
   private recordApi(key: string, hit: boolean) {
-    const mon =
-      typeof window !== 'undefined' ? (window as unknown as ApiMonitorWindow).__apiMonitor : null
+    if (!import.meta.env.DEV || typeof window === 'undefined') return
+    const mon = (window as unknown as ApiMonitorWindow).__apiMonitor
     if (mon) {
       mon.record(`[cache] ${key}`, hit ? 'HIT' : 'MISS', hit ? 200 : 404, 0)
     }

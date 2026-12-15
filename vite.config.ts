@@ -16,6 +16,8 @@ export default defineConfig({
     }),
     VitePWA({
       registerType: 'autoUpdate',
+      // 由 main.ts 匯入 virtual:pwa-register 註冊；不注入行內腳本，CSP 才不需要 'unsafe-inline'
+      injectRegister: false,
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg}'],
       },

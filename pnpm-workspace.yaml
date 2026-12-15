@@ -2,6 +2,9 @@ allowBuilds:
   esbuild: true
 
 # 資安修補：強制間接相依使用已修補版本（pnpm audit）
+minimumReleaseAgeExclude:
+  - iztro@2.7.1
+
 overrides:
-  glob@>=9.0.0 <14.0.2: ^14.0.2
-  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  glob@>=9.0.0 <14.0.2: ^14.0.6
+  minimatch@>=7.0.0 <11.0.1: ^11.0.13

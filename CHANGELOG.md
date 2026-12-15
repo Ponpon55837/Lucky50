@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.1.2] 相依與資安整理
+
+### 資安
+
+- 相依全數更新至各主版號內最新版（vite 8.4.3、iztro 2.7.1、glob／minimatch 覆寫升至已修補版本），`pnpm audit` 零漏洞
+- `/dev/perf`、`/dev/api` 與 window 監控掛鉤僅在開發模式存在，正式建置不含這些程式碼
+- 移除用戶端 FinMind token 支援（`VITE_` 變數會打包進公開檔案，本來就無法保密；0050 公開行情不需要 token）
+- 讀回 localStorage 的個人資料先驗證型別，缺漏或錯型的欄位退回預設值，無法解析的資料捨棄
+- 刪除未使用的 `ErrorBoundary.vue`
+- Vercel 加上 CSP、`X-Content-Type-Options`、`Referrer-Policy`、`Permissions-Policy`；PWA 註冊不注入行內腳本，CSP 不需 `unsafe-inline` 腳本
+- CI 的第三方 Actions 以 commit SHA 釘選；新增 Dependabot（Actions 與 npm 每週）與合併到 main 後自動打標籤、建立 Release 的工作流程
+- Node 需求改為 24 以上（Node 20 已終止維護）
+
 ## [1.1.1] 五行能量條加上配色
 
 ### 調整
