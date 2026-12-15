@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.3] Dependabot 只在同主版本內升級
+
+### 調整
+
+- Dependabot 不再自動開跨主版本升級的 PR，`three`／`@types/three`（仍在 0.x，minor 即可能破壞相容）也不自動升級；漏洞仍由 CI 的 `pnpm audit` 把關
+
 ## [1.1.2] 相依與資安整理
 
 ### 資安

@@ -9,11 +9,18 @@ updates:
       github-actions:
         patterns: ['*']
 
-  # npm：minor 與 patch 合併成一個 PR；major 另開，需人工評估
+  # npm：只在同主版本內升級（minor 與 patch 合併成一個 PR）
+  # 跨主版本升級需人工評估，不自動開 PR；漏洞由 CI 的 pnpm audit 把關
+  # three 仍在 0.x，minor 即可能有破壞性變更，3D 場景需人工實測，也不自動升級
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: three
+      - dependency-name: '@types/three'
     groups:
       minor-and-patch:
         update-types: [minor, patch]
