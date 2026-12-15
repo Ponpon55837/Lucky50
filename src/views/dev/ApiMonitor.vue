@@ -32,7 +32,7 @@ const apiRecord = {
   },
 }
 
-if (typeof window !== 'undefined') {
+if (import.meta.env.DEV && typeof window !== 'undefined') {
   ;(window as unknown as ApiMonitorWindow).__apiMonitor = apiRecord
 }
 

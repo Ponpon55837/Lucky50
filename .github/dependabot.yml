@@ -1,0 +1,19 @@
+version: 2
+updates:
+  # GitHub Actions：工作流程以 commit SHA 釘選，由 Dependabot 自動更新 SHA 與版本註解
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ['*']
+
+  # npm：minor 與 patch 合併成一個 PR；major 另開，需人工評估
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]

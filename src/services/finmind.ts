@@ -39,20 +39,8 @@ const finmindAPI = axios.create({
   headers: { 'User-Agent': false },
 })
 
-// 添加請求攔截器來處理 API Token
-finmindAPI.interceptors.request.use(config => {
-  const token = import.meta.env.VITE_FINMIND_API_TOKEN
-  if (token) {
-    config.params = {
-      ...config.params,
-      token: token,
-    }
-  }
-  return config
-})
-
-// API 監控 — 記錄每次 axios 請求的 endpoint / method / status / duration
-if (typeof window !== 'undefined') {
+// API 監控 — 僅開發模式：記錄每次 axios 請求的 endpoint / method / status / duration
+if (import.meta.env.DEV && typeof window !== 'undefined') {
   const monitorWindow = window as unknown as ApiMonitorWindow
 
   if (!monitorWindow.__apiMonitorInterceptors) {
