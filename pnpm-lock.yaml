@@ -16,8 +16,8 @@ importers:
         specifier: ^2.2.0
         version: 2.2.0(vue@3.5.47(typescript@5.9.3))
       '@pinia/colada':
-        specifier: ^1.4.9
-        version: 1.4.9(pinia@3.0.4(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))
+        specifier: ^2.0.3
+        version: 2.0.3(pinia@3.0.4(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))
       '@vuepic/vue-datepicker':
         specifier: ^11.0.3
         version: 11.0.3(vue@3.5.47(typescript@5.9.3))
@@ -53,7 +53,7 @@ importers:
         version: 5.3.7(chart.js@4.6.3)(vue@3.5.47(typescript@5.9.3))
       vue-router:
         specifier: ^5.7.1
-        version: 5.7.1(@pinia/colada@1.4.9(pinia@3.0.4(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3)))(@vue/compiler-sfc@3.5.47)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(rolldown@1.4.0)(rollup@4.71.0)(vite@8.4.3(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4))(vue@3.5.47(typescript@5.9.3))
+        version: 5.7.1(@pinia/colada@2.0.3(pinia@3.0.4(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3)))(@vue/compiler-sfc@3.5.47)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(rolldown@1.4.0)(rollup@4.71.0)(vite@8.4.3(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4))(vue@3.5.47(typescript@5.9.3))
     devDependencies:
       '@axe-core/playwright':
         specifier: ^4.14.1
@@ -868,8 +868,8 @@ packages:
   '@oxc-project/types@0.161.0':
     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
 
-  '@pinia/colada@1.4.9':
-    resolution: {integrity: sha512-3kMNQYjSTfFmyiqfE8CTDv2giY1I76j5ZbijhFI4+rnkEBA79PLBPqUKNILACC53Py/XL8jPACeO5jWyXQn51Q==}
+  '@pinia/colada@2.0.3':
+    resolution: {integrity: sha512-y2HlApd+LmRU3P3h+JE+cYOHQSWpm9zVSFD/xO6XkisI1GxH/UR/I34Jqp/hZgDslNQci3fftpFrQ0vWFrhPtQ==}
     peerDependencies:
       pinia: ^2.2.6 || ^3.0.0 || ^4.0.2
       vue: ^3.5.41
@@ -4368,7 +4368,7 @@ snapshots:
 
   '@oxc-project/types@0.161.0': {}
 
-  '@pinia/colada@1.4.9(pinia@3.0.4(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))':
+  '@pinia/colada@2.0.3(pinia@3.0.4(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))':
     dependencies:
       nostics: 1.4.0
       pinia: 3.0.4(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3))
@@ -6897,7 +6897,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  vue-router@5.7.1(@pinia/colada@1.4.9(pinia@3.0.4(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3)))(@vue/compiler-sfc@3.5.47)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(rolldown@1.4.0)(rollup@4.71.0)(vite@8.4.3(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4))(vue@3.5.47(typescript@5.9.3)):
+  vue-router@5.7.1(@pinia/colada@2.0.3(pinia@3.0.4(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3)))(@vue/compiler-sfc@3.5.47)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(rolldown@1.4.0)(rollup@4.71.0)(vite@8.4.3(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4))(vue@3.5.47(typescript@5.9.3)):
     dependencies:
       '@vue-macros/common': 3.1.4(vue@3.5.47(typescript@5.9.3))
       '@vue/devtools-api': 8.2.1
@@ -6917,7 +6917,7 @@ snapshots:
       unplugin-utils: 0.3.2
       vue: 3.5.47(typescript@5.9.3)
     optionalDependencies:
-      '@pinia/colada': 1.4.9(pinia@3.0.4(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))
+      '@pinia/colada': 2.0.3(pinia@3.0.4(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))
       '@vue/compiler-sfc': 3.5.47
       pinia: 3.0.4(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3))
       vite: 8.4.3(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)
